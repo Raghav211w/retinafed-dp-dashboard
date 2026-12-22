@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+models/dp_iid_cliponly_best.pth
+models/dp_iid_low_best.pth
+models/dp_iid_high_best.pth
+models/dp_non_iid_low_best.pth
