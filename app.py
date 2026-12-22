@@ -469,11 +469,17 @@ def validation(master: pd.DataFrame, internal: pd.DataFrame) -> None:
     query = st.text_input(
         "Search all cohorts", placeholder="Filter by model, cohort or score"
     )
-    filtered = master[
-        master.astype(str)
+    text_blob = (
+        master.fillna("")
+        .map(str)
         .agg(" ".join, axis=1)
-        .str.contains(query, regex=False, case=False)
-    ]
+    )
+    if query.strip():
+        filtered = master[
+            text_blob.str.contains(query, regex=False, case=False)
+        ]
+    else:
+        filtered = master
     st.dataframe(filtered, hide_index=True, **stretch())
     st.download_button(
         "Download filtered CSV",
